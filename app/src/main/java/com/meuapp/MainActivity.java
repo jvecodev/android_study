@@ -29,7 +29,7 @@ public class MainActivity extends AppCompatActivity {
         btnConsultar = findViewById(R.id.btnConsultar);
 
         // O botão de consulta só é habilitado após o término do cálculo (via BroadcastReceiver)
-        btnConsultar.setEnabled(false);
+        btnConsultar.setEnabled(true);
 
         // Referência para os campos de entrada numérica
         EditText edtPrimeiro = findViewById(R.id.edtPrimeiro);
@@ -52,7 +52,7 @@ public class MainActivity extends AppCompatActivity {
 
         // Define a ação ao clicar no botão "Consultar"
         btnConsultar.setOnClickListener(v -> {
-            // Cria uma Intent para abrir a SegundaActivity
+            // Cria uma Intent para abrir a SegundaActivity, minah inteção de agir
             Intent intent = new Intent(this, SecondActivity.class);
             startActivity(intent); // Inicia a nova Activity
         });
@@ -62,12 +62,12 @@ public class MainActivity extends AppCompatActivity {
     private MyReceiver meuReceiver;
 
 
-
-    @Override
-    protected void onStop() {
-        super.onStop();
-
-        // Remove o receiver para evitar vazamento de memória quando a Activity não estiver visível
-        unregisterReceiver(meuReceiver);
-    }
+//
+//    @Override
+//    protected void onStop() {
+//        super.onStop();
+//
+//        // Remove o receiver para evitar vazamento de memória quando a Activity não estiver visível
+//        unregisterReceiver(meuReceiver);
+//    }
 }
